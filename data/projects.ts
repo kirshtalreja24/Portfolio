@@ -14,16 +14,16 @@ export const projects: Project[] = [
     title: "InkMimic",
     kind: "Handwriting, final-year project",
     description:
-      "Learns a person's handwriting from a sample and writes new text in it. A stroke-level diffusion model does the writing; a FastAPI backend serves it to web and mobile apps that render assignment-length pages.",
-    stack: ["Python", "PyTorch", "TensorFlow", "FastAPI", "React", "React Native", "Supabase"],
-    link: "https://github.com/kirshtalreja24",
+      "My final-year project. You give it samples of your writing and a stroke-level diffusion model picks up the style, then turns typed text into pages that look like yours. It runs on the web and on phones over one FastAPI backend.",
+    stack: ["Python", "PyTorch", "FastAPI", "React", "React Native", "Supabase"],
+    link: "https://github.com/kirshtalreja24/InkMimmic",
   },
   {
     id: "urdu-compiler",
     title: "Urdu Compiler",
     kind: "A language in Roman Urdu",
     description:
-      "A small programming language with Roman Urdu keywords like Agar, Warna and JabTak, and all six compiler phases behind it: from a hand-written lexer and recursive descent parser to optimized three-address code that runs.",
+      "A small language where Agar means if, JabTak means while and Dikhao prints. I wrote all six stages of the compiler behind it, from reading the first character to running the optimised program.",
     stack: ["Python", "Streamlit"],
     link: "https://github.com/kirshtalreja24/urdu-compiler",
   },
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     title: "CGAN Recommender",
     kind: "Film ratings",
     description:
-      "A conditional GAN trained on MovieLens 100K that predicts how you'd rate films you haven't seen. New viewers rate a few titles first, so it works without any history.",
+      "A conditional GAN trained on MovieLens 100K. The generator guesses the ratings a user hasn't given and the discriminator tries to catch it out. New users rate a few films first, so nobody starts cold.",
     stack: ["Python", "PyTorch", "Streamlit"],
     link: "https://github.com/kirshtalreja24/cgan-based-movie-recommender-system",
   },
@@ -41,8 +41,8 @@ export const projects: Project[] = [
     title: "Retinal CGAN",
     kind: "Medical imaging",
     description:
-      "Generates synthetic retinal scans by diabetic retinopathy grade, to test whether they help a classifier on rare cases. The images beat a VAE baseline on FID, 63.7 to 119.2, but classical augmentation still graded better. Built with Manmohan.",
-    stack: ["Python", "PyTorch", "ResNet-18", "APTOS 2019"],
+      "Severe diabetic retinopathy is rare in training data, so graders learn it badly. This class-conditional GAN generates retinal fundus images for the under-represented grades of the APTOS 2019 set.",
+    stack: ["Python", "Jupyter"],
     link: "https://github.com/kirshtalreja24/retinal-cgan-dr",
   },
   {
@@ -50,8 +50,8 @@ export const projects: Project[] = [
     title: "WanderLust",
     kind: "Travel listings",
     description:
-      "A full-stack travel app where people post and manage listings, with role-based access, Cloudinary image uploads, Mapbox maps and Passport.js sign-in.",
-    stack: ["Node.js", "Express", "MongoDB", "EJS"],
+      "A full-stack travel app on MongoDB, Express and Node. Listings carry Cloudinary photos and Mapbox maps, Passport.js handles sign-in, and every action checks who's asking.",
+    stack: ["Node.js", "Express", "MongoDB", "EJS", "Passport.js"],
     link: "https://github.com/kirshtalreja24/WANDERLUST",
   },
 ];

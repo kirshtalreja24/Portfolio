@@ -13,6 +13,9 @@ const config: Config = {
         ghost: "#8A8A8A",
         widow: "#C8102E",
       },
+      transitionTimingFunction: {
+        settle: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      },
       fontFamily: {
         sans: ["var(--font-host)", "sans-serif"],
       },
@@ -23,7 +26,7 @@ const config: Config = {
         lead: ["clamp(1.25rem, 1.67vw, 1.875rem)", "1.38"],
         title: ["clamp(1.375rem, 1.8vw, 2rem)", "1.2"],
         display: ["clamp(2rem, 3.33vw, 3.75rem)", "1.2"],
-        contact: ["clamp(1.75rem, 4.45vw, 5rem)", "1.07"],
+        contact: ["clamp(1.55rem, 4.45vw, 5rem)", "1.07"],
         name: ["clamp(4.5rem, 9.3vw, 10.5rem)", "0.89"],
         about: ["clamp(7rem, 18.6vw, 21rem)", "0.8"],
       },

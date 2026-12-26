@@ -12,7 +12,7 @@ function Signature() {
   return (
     <svg viewBox="46 20 528 312" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
       {SIGNATURE.map((d, i) => (
-        <path key={d} d={d} pathLength={1} className="sign" style={{ animationDelay: `${1 + i * 0.45}s` }} />
+        <path key={d} d={d} pathLength={1} className="ink" style={{ animationDuration: "0.6s", animationDelay: `${0.3 + i * 0.4}s` }} />
       ))}
     </svg>
   );
@@ -79,7 +79,7 @@ export default function Figures() {
     <ul className="grid grid-cols-1 gap-x-[2.7vw] gap-y-10 min-[480px]:grid-cols-3 md:col-start-2">
       {FIGURES.map(({ id, label, Drawing }) => (
         <li key={id}>
-          <a href={`#${id}`} className="group block max-w-72 md:max-w-none">
+          <a href={`#${id}`} data-project className="group block max-w-72 md:max-w-none">
             <span aria-hidden="true" className="block">
               <Drawing />
             </span>
