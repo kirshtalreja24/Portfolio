@@ -9,7 +9,7 @@ export const experience: Role[] = [
   {
     company: "CrescentCare",
     title: "AI Fellow",
-    dates: "December 2026 to now",
+    dates: "November 2026 to now",
     summary:
       "Built RAG chatbots that answer from real documents, and worked on the full-stack systems around them.",
   },

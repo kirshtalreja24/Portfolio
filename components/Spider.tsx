@@ -30,7 +30,7 @@ export default function Spider() {
       const wide = box.width >= 768;
       const x = box.width - (wide ? box.width * 0.061 : 29);
       const scale = wide ? Math.max(0.65, box.width / 1440) : 0.62;
-      const first = box.width * (wide ? 0.424 : 0.8);
+      const first = Math.min(box.width * (wide ? 0.424 : 0.8), window.innerHeight * 0.7);
       const scrolled = -box.top;
 
       let goal = scrolled < 40 ? first : Math.max(first, scrolled + window.innerHeight * 0.52);

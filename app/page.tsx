@@ -21,7 +21,6 @@ const CONTACT_LINKS = [
 export default function Home() {
   return (
     <div id="top" className="relative overflow-x-clip [overflow-anchor:none]">
-      <HeroWeb className="pointer-events-none absolute right-[-42vw] top-0 w-[202.5vw] max-w-none md:right-0 md:w-full" />
       <Spider />
 
       <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between py-4 pl-5 pr-[3.625rem] md:py-[1.05vw] md:pl-[3.2vw] md:pr-[11vw]">
@@ -45,16 +44,18 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="relative px-5 pt-[112vw] md:flex md:h-[52.8vw] md:flex-col md:justify-end md:px-[3.2vw] md:pb-[4.1vw] md:pt-0">
-          <h1 className="-ml-[0.03em] text-name font-medium tracking-[-0.05em]">
+        <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-10 pt-[min(112vw,100svh-19.75rem)] md:px-[3.2vw] md:pb-[4.1vw] md:pt-24">
+          {/* Centred on the spare height, so the web fills tall and short screens alike. */}
+          <HeroWeb className="pointer-events-none absolute right-[-42vw] top-[calc((100svh-190vw)*0.4)] w-[202.5vw] max-w-none overflow-visible md:right-0 md:top-[calc((100svh-52.8vw)*0.43)] md:w-full" />
+          <h1 className="relative -ml-[0.03em] text-name font-medium tracking-[-0.05em]">
             Kirsh
             <br />
             Talreja
           </h1>
-          <p className="mt-5 max-w-[20em] text-lead md:mt-[2.15vw]">
-            I build AI products in Karachi, from training the model to shipping the app around it.
+          <p className="relative mt-5 max-w-[20em] text-lead md:mt-[2.15vw]">
+            I train AI models, then build the apps that put them in people&apos;s hands.
           </p>
-          <p className="mt-5 flex gap-7 md:mt-[1.6vw]">
+          <p className="relative mt-5 flex gap-7 md:mt-[1.6vw]">
             <a href="#work" className="link">
               See the work
             </a>

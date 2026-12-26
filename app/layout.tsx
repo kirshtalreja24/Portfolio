@@ -11,7 +11,7 @@ const hostGrotesk = localFont({
 
 const title = "Kirsh Talreja";
 const description =
-  "I build AI products in Karachi, from training the model to shipping the app around it.";
+  "I train AI models, then build the apps that put them in people's hands. Final-year Computer Science student in Karachi.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kirshtalreja.dev"),
