@@ -1,17 +1,30 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import {
+  Abril_Fatface,
+  Alfa_Slab_One,
+  Anton,
+  Bowlby_One,
+  Permanent_Marker,
+  Rubik_Mono_One,
+  Special_Elite,
+  UnifrakturCook,
+} from "next/font/google";
 import "./globals.css";
 
-const hostGrotesk = localFont({
-  src: "./fonts/host-grotesk-latin.woff2",
-  weight: "300 800",
-  variable: "--font-host",
-  display: "swap",
-});
+const elite = Special_Elite({ weight: "400", subsets: ["latin"], variable: "--font-elite" });
+const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton" });
+const marker = Permanent_Marker({ weight: "400", subsets: ["latin"], variable: "--font-marker" });
+const slab = Alfa_Slab_One({ weight: "400", subsets: ["latin"], variable: "--font-slab" });
+const abril = Abril_Fatface({ weight: "400", subsets: ["latin"], variable: "--font-abril" });
+const bowlby = Bowlby_One({ weight: "400", subsets: ["latin"], variable: "--font-bowlby" });
+const mono = Rubik_Mono_One({ weight: "400", subsets: ["latin"], variable: "--font-mono-one" });
+const blackletter = UnifrakturCook({ weight: "700", subsets: ["latin"], variable: "--font-blackletter" });
+
+const fonts = [elite, anton, marker, slab, abril, bowlby, mono, blackletter].map((f) => f.variable).join(" ");
 
 const title = "Kirsh Talreja";
 const description =
-  "I train AI models, then build the apps that put them in people's hands. Final-year Computer Science student in Karachi.";
+  "AI and full-stack engineer in Karachi. I train the model, then build the app people use it through.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kirshtalreja.dev"),
@@ -22,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={hostGrotesk.variable}>
+    <html lang="en" className={fonts}>
       <body>{children}</body>
     </html>
   );

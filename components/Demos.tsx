@@ -3,16 +3,21 @@
 import { useState, type ReactNode } from "react";
 import { compile, type Program } from "@/lib/compiler";
 import { HANDS, PAGE, handwrite } from "@/lib/handwriting";
-import { seeded } from "@/lib/web";
+import { seeded } from "@/lib/zine";
 
-/** One small working sketch per project. `run` changes each time its row opens, to replay it. */
-type DemoProps = { run: number };
+/** One small working sketch per project. */
 
 function Choices({ names, picked, onPick }: { names: string[]; picked: number; onPick: (i: number) => void }) {
   return (
-    <div className="flex flex-wrap gap-x-6">
+    <div className="flex flex-wrap gap-2">
       {names.map((name, i) => (
-        <button key={name} type="button" className="choice" aria-pressed={i === picked} onClick={() => onPick(i)}>
+        <button
+          key={name}
+          type="button"
+          className={`dymo ${i === picked ? "" : "dymo-off"}`}
+          aria-pressed={i === picked}
+          onClick={() => onPick(i)}
+        >
           {name}
         </button>
       ))}
@@ -20,18 +25,18 @@ function Choices({ names, picked, onPick }: { names: string[]; picked: number; o
   );
 }
 
-const Note = ({ children }: { children: ReactNode }) => <p className="text-small text-faint">{children}</p>;
+const Note = ({ children }: { children: ReactNode }) => <p className="text-[15px]">{children}</p>;
 
-export function HandwritingDemo({ run }: DemoProps) {
+export function HandwritingDemo() {
   const [text, setText] = useState("Hello, this is Kirsh");
-  const [hand, setHand] = useState(0);
+  const [hand, setHand] = useState(2);
   // Strokes already on the page when typing: only the new ones wait their turn to be drawn.
   const [written, setWritten] = useState(0);
   const strokes = handwrite(text, HANDS[hand]);
 
   return (
-    <div className="space-y-3">
-      <label className="block text-faint">
+    <div className="flex min-w-0 flex-col gap-3.5">
+      <label className="block">
         Type something
         <input
           type="text"
@@ -41,14 +46,14 @@ export function HandwritingDemo({ run }: DemoProps) {
             setWritten(strokes.length);
             setText(e.target.value);
           }}
-          className="field text-ink"
+          className="field"
         />
       </label>
       <svg role="img" aria-label={`Handwritten: ${text}`} viewBox={`0 0 ${PAGE.width} ${PAGE.height}`} className="w-full">
         <g fill="none" stroke="currentColor" strokeWidth={HANDS[hand].pen} strokeLinecap="round" strokeLinejoin="round">
           {strokes.map((d, i) => (
             <path
-              key={`${run}-${hand}-${i}`}
+              key={`${hand}-${i}`}
               d={d}
               pathLength={1}
               className="ink"
@@ -74,7 +79,7 @@ const STAGES = [
   { name: "Tokens", says: "It splits your line into labelled pieces." },
   { name: "Tree", says: "It works out the order: the lowest branches run first." },
   { name: "Steps", says: "It breaks the sum into one small step at a time." },
-  { name: "Optimised", says: "It works out what it can before the program runs, shown in red." },
+  { name: "Optimised", says: "It works out what it can before the program runs, shown in pink." },
   { name: "Output", says: "It runs the program." },
 ];
 
@@ -93,14 +98,14 @@ function Tree({ program, source }: { program: Program; source: string }) {
           pathLength={1}
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.2"
+          strokeWidth="3"
           className="ink"
           style={{ animationDelay: `${(i * 0.07).toFixed(2)}s` }}
         />
       ))}
       {nodes.map((n, i) => (
-        <g key={i} textAnchor="middle" className={n.operator ? "fill-widow" : "fill-ink"}>
-          <circle cx={x(n)} cy={y(n)} r={n.operator ? 15 : 9 + n.text.length * 5} className="fill-paper" />
+        <g key={i} textAnchor="middle" className={n.operator ? "fill-magenta" : "fill-black"}>
+          <circle cx={x(n)} cy={y(n)} r={n.operator ? 15 : 9 + n.text.length * 5} className="fill-sheet" />
           <text x={x(n)} y={y(n) + 8} fontSize={n.operator ? 30 : 23}>
             {GLYPH[n.text] ?? n.text}
           </text>
@@ -113,11 +118,11 @@ function Tree({ program, source }: { program: Program; source: string }) {
 function Stage({ program, stage, source }: { program: Program; stage: number; source: string }) {
   if (stage === 0) {
     return (
-      <ul className="flex flex-wrap gap-x-6 gap-y-5">
+      <ul className="flex flex-wrap gap-x-[26px] gap-y-5">
         {program.tokens.map((token, i) => (
           <li key={i}>
-            <span className="block text-title">{token.text}</span>
-            <span className="text-small text-faint">{token.kind}</span>
+            <span className="block font-anton text-[34px] leading-[1.2]">{token.text}</span>
+            <span className="block text-sm">{token.kind}</span>
           </li>
         ))}
       </ul>
@@ -126,16 +131,16 @@ function Stage({ program, stage, source }: { program: Program; stage: number; so
   if (stage === 1) return <Tree program={program} source={source} />;
   if (stage === 4) {
     return (
-      <p className="text-[clamp(4.5rem,9vw,10rem)] font-medium leading-none tracking-[-0.05em] [overflow-wrap:anywhere]">
+      <p className="font-anton text-[clamp(90px,12vw,170px)] leading-none [overflow-wrap:anywhere]">
         {program.output}
       </p>
     );
   }
   const lines = stage === 3 ? program.optimized : program.steps;
   return (
-    <ol className="text-lead">
+    <ol className="text-xl leading-[1.55]">
       {lines.map((line, i) => (
-        <li key={i} className={line === program.steps[i] ? "" : "text-widow"}>
+        <li key={i} className={line === program.steps[i] ? "" : "text-magenta"}>
           {line}
         </li>
       ))}
@@ -143,14 +148,14 @@ function Stage({ program, stage, source }: { program: Program; stage: number; so
   );
 }
 
-export function CompilerDemo({ run }: DemoProps) {
+export function CompilerDemo() {
   const [source, setSource] = useState("(x + y) * 2 - 5");
   const [stage, setStage] = useState(1);
   const program = compile(source);
 
   return (
-    <div className="space-y-4">
-      <div className="text-lead">
+    <div className="flex min-w-0 flex-col gap-[18px]">
+      <div className="text-[22px] leading-[1.6]">
         <p>Adad x = 10;</p>
         <p>Adad y = 20;</p>
         <label className="flex items-baseline gap-2">
@@ -164,18 +169,18 @@ export function CompilerDemo({ run }: DemoProps) {
             autoComplete="off"
             value={source}
             onChange={(e) => setSource(e.target.value)}
-            className="field min-w-0 flex-1 text-widow"
+            className="min-w-0 flex-1 rounded-none bg-pink px-2 pb-1 pt-2 leading-[1.2] text-ink"
           />
           ;
         </label>
         <p>Dikhao(z);</p>
       </div>
       <Choices names={STAGES.map((s) => s.name)} picked={stage} onPick={setStage} />
-      <div className="min-h-[17rem]" aria-live="polite">
+      <div className="min-h-[270px]" aria-live="polite">
         {"error" in program ? (
-          <p className="text-lead text-widow">{program.error}</p>
+          <p className="text-[22px] text-magenta">{program.error}</p>
         ) : (
-          <Stage key={`${run}-${source}`} program={program} stage={stage} source={source} />
+          <Stage key={source} program={program} stage={stage} source={source} />
         )}
       </div>
       <Note>{STAGES[stage].says} This is a browser sketch of the real compiler, for sums only.</Note>
@@ -186,24 +191,24 @@ export function CompilerDemo({ run }: DemoProps) {
 const COLUMNS = 14;
 const CELLS = Array.from({ length: COLUMNS * 8 }, (_, i) => ({
   known: seeded(i) < 0.24,
-  scale: 0.22 + 0.17 * Math.floor(seeded(i + 500) * 5),
+  scale: 0.28 + 0.17 * Math.floor(seeded(i + 500) * 5),
   delay: ((i % COLUMNS) + Math.floor(i / COLUMNS)) * 0.03,
 }));
 
 export function RatingsDemo() {
   const [filled, setFilled] = useState(false);
   return (
-    <div className="space-y-3">
+    <div className="flex min-w-0 flex-col items-start gap-4">
       <div
         role="img"
-        aria-label={`Grid of users against films. Solid dots are known ratings${filled ? ", red rings are predicted ones" : ""}.`}
-        className="grid grid-cols-[repeat(14,minmax(0,1fr))] gap-1"
+        aria-label={`Grid of users against films. Black dots are known ratings${filled ? ", pink dots are predicted ones" : ""}.`}
+        className="grid w-full grid-cols-[repeat(14,minmax(0,1fr))] gap-0.5"
       >
         {CELLS.map(({ known, scale, delay }, i) => (
           <span
             key={i}
-            className={`aspect-square rounded-full transition-transform duration-[400ms] ease-settle ${
-              known ? "bg-ink" : "border-2 border-widow"
+            className={`aspect-square rounded-full transition-transform duration-[400ms] ease-[cubic-bezier(.2,1.4,.4,1)] ${
+              known ? "bg-ink" : "bg-pink"
             }`}
             style={{
               transform: `scale(${known || filled ? scale.toFixed(2) : 0})`,
@@ -212,7 +217,7 @@ export function RatingsDemo() {
           />
         ))}
       </div>
-      <button type="button" className="choice choice-action" onClick={() => setFilled(!filled)}>
+      <button type="button" className="dymo uppercase" onClick={() => setFilled(!filled)}>
         {filled ? "Back to known ratings" : "Predict the missing ratings"}
       </button>
       <Note>
@@ -235,31 +240,31 @@ const MOST = Math.max(...GRADES.map(([, n]) => n));
 export function GradesDemo() {
   const [balanced, setBalanced] = useState(false);
   return (
-    <div className="space-y-5">
-      <ul className="space-y-5">
-        {GRADES.map(([name, count]) => (
-          <li key={name}>
-            <span className="flex justify-between">
-              <span>{name}</span>
-              <span className="tabular-nums">{count.toLocaleString("en-US")}</span>
-            </span>
-            <span className="mt-1.5 flex h-[5px] items-center">
-              <span className="h-full bg-ink" style={{ width: `${(count / MOST) * 100}%` }} />
-              <span className="h-px flex-1">
+    <div className="flex min-w-0 flex-col items-start gap-5">
+      <ul className="w-full space-y-4">
+        {GRADES.map(([name, count]) => {
+          const real = (count / MOST) * 100;
+          return (
+            <li key={name}>
+              <span className="flex justify-between">
+                <span>{name}</span>
+                <span>{count.toLocaleString("en-US")}</span>
+              </span>
+              <span className="mt-1 flex h-6">
+                <span className="paper-black" style={{ width: `${real}%` }} />
                 <span
-                  className={`block h-px origin-left bg-widow transition-transform duration-[800ms] ease-settle ${
-                    balanced ? "" : "scale-x-0"
-                  }`}
+                  className="paper-pink transition-[width] duration-700 ease-settle"
+                  style={{ width: balanced ? `${100 - real}%` : 0 }}
                 />
               </span>
-            </span>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
-      <button type="button" className="choice choice-action" onClick={() => setBalanced(!balanced)}>
+      <button type="button" className="dymo uppercase" onClick={() => setBalanced(!balanced)}>
         {balanced ? "Show real images only" : "Balance the grades"}
       </button>
-      <Note>Black is real images per grade in APTOS 2019. Red is the gap synthetic ones can fill.</Note>
+      <Note>Black is real images per grade in APTOS 2019. Pink is the gap synthetic ones can fill.</Note>
     </div>
   );
 }
@@ -270,23 +275,22 @@ const ACTIONS = ["View", "Create", "Edit", "Delete"];
 export function RolesDemo() {
   const [role, setRole] = useState(0);
   return (
-    <div className="space-y-3">
+    <div className="flex min-w-0 flex-col gap-4">
       <Choices names={ROLES} picked={role} onPick={setRole} />
-      <ul className="text-display leading-[1.12] tracking-[-0.03em]" aria-live="polite">
+      <ul
+        className="flex flex-col items-start font-anton text-[74px] uppercase leading-[1.06]"
+        aria-live="polite"
+      >
         {ACTIONS.map((action, i) => {
           const allowed = role === 1 || i === 0;
           return (
-            <li key={action}>
-              <span className={`relative inline-block transition-colors duration-300 ${allowed ? "" : "text-faint"}`}>
-                {action}
-                {!allowed && <span className="sr-only"> (not allowed)</span>}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 top-[58%] h-0.5 origin-left bg-widow transition-transform duration-[450ms] ease-settle ${
-                    allowed ? "scale-x-0" : ""
-                  }`}
-                />
-              </span>
+            <li
+              key={action}
+              className="bg-[linear-gradient(#ff3b8d,#ff3b8d)] bg-[position:0_56%] bg-no-repeat transition-[background-size] duration-[400ms] ease-out"
+              style={{ backgroundSize: `${allowed ? 0 : 100}% 12px` }}
+            >
+              {action}
+              {!allowed && <span className="sr-only"> (not allowed)</span>}
             </li>
           );
         })}

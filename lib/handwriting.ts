@@ -1,5 +1,5 @@
 import glyphs from "@/data/hershey-script.json";
-import { seeded } from "./web";
+import { seeded } from "./zine";
 
 // Hershey script font (A. V. Hershey, U.S. National Bureau of Standards): [left, right, strokes].
 type Glyph = [left: number, right: number, strokes: [number, number][][]];
@@ -15,9 +15,9 @@ export interface Hand {
 }
 
 export const HANDS: Hand[] = [
-  { name: "Careful", slant: 0, jitter: 0, spread: 1, pen: 2.6 },
-  { name: "Late for class", slant: 0.38, jitter: 2.2, spread: 0.86, pen: 2 },
-  { name: "Marker", slant: -0.12, jitter: 0.7, spread: 1.12, pen: 7 },
+  { name: "Careful", slant: 0, jitter: 0, spread: 1, pen: 4 },
+  { name: "Late for class", slant: 0.38, jitter: 2.2, spread: 0.86, pen: 3.2 },
+  { name: "Marker", slant: -0.12, jitter: 0.7, spread: 1.12, pen: 10 },
 ];
 
 export const PAGE = { width: 560, height: 330 };

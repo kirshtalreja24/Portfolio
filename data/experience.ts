@@ -14,11 +14,11 @@ export const experience: Role[] = [
       "Built RAG chatbots that answer from real documents, and worked on the full-stack systems around them.",
   },
   {
-    company: "The Bridge of Hopes Research Lab",
+    company: "Bridge of Hopes",
     title: "AI Intern",
     dates: "July to September 2026",
     summary:
-      "Built adaptive learning systems for children with special needs, and models light enough to run on a phone.",
+      "At The Bridge of Hopes Research Lab. Built adaptive learning systems for children with special needs, and models light enough to run on a phone.",
   },
   {
     company: ".dot",

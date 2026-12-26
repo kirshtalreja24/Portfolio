@@ -1,172 +1,225 @@
-import ContactForm from "@/components/ContactForm";
-import Figures from "@/components/Figures";
-import HeroWeb from "@/components/HeroWeb";
-import Portrait from "@/components/Portrait";
-import Rule from "@/components/Rule";
-import Skills from "@/components/Skills";
+import Badges, { BadgeKey } from "@/components/Badges";
+import CutOut from "@/components/CutOut";
+import Headline from "@/components/Headline";
+import Photo from "@/components/Photo";
+import Reveals from "@/components/Reveals";
 import Spider from "@/components/Spider";
+import Stubs from "@/components/Stubs";
 import Work from "@/components/Work";
 import { experience } from "@/data/experience";
-import { CORNER_BOX, cornerWeb, drawWeb } from "@/lib/web";
+import { STAR, scratchWeb } from "@/lib/zine";
 
-const NAV = ["Work", "Skills", "Experience", "Contact"];
-
-const CONTACT_LINKS = [
-  { label: "kirshtalreja409@gmail.com", href: "mailto:kirshtalreja409@gmail.com" },
-  { label: "GitHub", href: "https://github.com/kirshtalreja24" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/kirsh-talreja-194a77293/" },
-  { label: "Instagram", href: "https://www.instagram.com/unplanned.pixels/" },
+const NAV = [
+  { id: "work", tilt: "rotate-1" },
+  { id: "skills", tilt: "-rotate-[1.4deg] max-md:hidden" },
+  { id: "experience", tilt: "rotate-[.8deg] max-md:hidden" },
+  { id: "contact", tilt: "-rotate-[.7deg]" },
 ];
+
+const GIG_TILTS = ["-rotate-1", "rotate-[.7deg]", "-rotate-[.6deg]"];
+
+/** Two torn sheets behind a section: the lower one shows as a ragged edge. */
+function Torn({ under, over, className = "inset-x-0 inset-y-[9px]" }: { under: string; over: string; className?: string }) {
+  return (
+    <>
+      <div aria-hidden="true" className={`absolute inset-0 ${under}`} />
+      <div aria-hidden="true" className={`absolute ${className} ${over}`} />
+    </>
+  );
+}
 
 export default function Home() {
   return (
-    <div id="top" className="relative overflow-x-clip [overflow-anchor:none]">
+    // Reveals marks this element as loading before React takes over.
+    <div id="top" suppressHydrationWarning className="paper relative overflow-x-clip">
+      <Reveals />
       <Spider />
 
-      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between py-4 pl-5 pr-[3.625rem] md:py-[1.05vw] md:pl-[3.2vw] md:pr-[11vw]">
-        <a href="#top" className="hidden font-medium md:block">
-          Kirsh Talreja
-        </a>
-        <nav aria-label="Main" className="-mx-1 w-full md:mr-[0.2vw] md:w-auto">
-          <ul className="flex justify-between md:justify-start">
-            {NAV.map((label) => (
-              <li key={label}>
-                <a
-                  href={`#${label.toLowerCase()}`}
-                  className="block bg-paper px-1 py-2 underline decoration-transparent decoration-1 underline-offset-[0.3em] transition-colors hover:decoration-ink md:px-[1.3vw]"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
-
       <main>
-        <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-10 pt-[min(112vw,100svh-19.75rem)] md:px-[3.2vw] md:pb-[4.1vw] md:pt-24">
-          {/* Centred on the spare height, so the web fills tall and short screens alike. */}
-          <HeroWeb className="pointer-events-none absolute right-[-42vw] top-[calc((100svh-190vw)*0.4)] w-[202.5vw] max-w-none overflow-visible md:right-0 md:top-[calc((100svh-52.8vw)*0.43)] md:w-full" />
-          <h1 className="relative -ml-[0.03em] text-name font-medium tracking-[-0.05em]">
-            Kirsh
-            <br />
-            Talreja
-          </h1>
-          <p className="relative mt-5 max-w-[20em] text-lead md:mt-[2.15vw]">
-            I train AI models, then build the apps that put them in people&apos;s hands.
-          </p>
-          <p className="relative mt-5 flex gap-7 md:mt-[1.6vw]">
-            <a href="#work" className="link">
-              See the work
-            </a>
-            <a href="/assets/resume.pdf" className="link">
-              Résumé (PDF)
-            </a>
-          </p>
-        </section>
+        <section aria-label="Introduction" className="relative min-h-[930px] overflow-hidden max-md:min-h-[1010px]">
+          <div
+            aria-hidden="true"
+            className="absolute left-[42%] top-[-50px] h-[860px] w-[64%] rotate-[2.4deg] max-md:left-[-6%] max-md:top-[300px] max-md:h-[620px] max-md:w-[112%]"
+          >
+            <Torn under="paper-white torn-1" over="paper-black torn-2" />
+            <svg
+              viewBox="0 0 920 860"
+              preserveAspectRatio="xMidYMid slice"
+              className="torn-2 absolute inset-x-0 top-[9px] h-full w-full"
+            >
+              <g fill="none" stroke="#fff" strokeWidth="2.1">
+                {[0, 1, 2].map((take) => (
+                  <path key={take} className="boil" d={scratchWeb(take)} />
+                ))}
+              </g>
+            </svg>
+          </div>
+          <Photo />
+          <div
+            aria-hidden="true"
+            className="burst absolute right-[7.5%] top-[108px] flex h-[168px] w-[168px] rotate-[13deg] items-center justify-center text-center font-marker text-[27px] leading-none max-md:right-1.5 max-md:top-[366px] max-md:h-28 max-md:w-28 max-md:text-[19px]"
+          >
+            <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
+              <path d={STAR} fill="#f3fb3c" stroke="#0e0e0e" strokeWidth="1.6" />
+            </svg>
+            <span className="relative">
+              class
+              <br />
+              of 2027
+            </span>
+          </div>
+          <div aria-hidden="true" className="scan" />
 
-        <div className="band mt-20 md:mt-[4.8vw]">
-          <Figures />
-        </div>
+          <header className="pad relative z-[3] flex flex-wrap justify-between gap-2.5 pt-5">
+            <a className="dymo -rotate-1" href="#top">
+              KIRSH TALREJA
+            </a>
+            <nav aria-label="Main" className="flex gap-2">
+              {NAV.map(({ id, tilt }) => (
+                <a key={id} className={`dymo uppercase ${tilt}`} href={`#${id}`}>
+                  {id}
+                </a>
+              ))}
+            </nav>
+          </header>
 
-        <section aria-labelledby="about" className="band mt-28 md:mt-[13.2vw]">
-          <div className="md:col-start-2">
-            <div className="grid gap-10 md:grid-cols-[23.4vw_1fr] md:gap-[8.75vw]">
-              <Portrait className="w-full max-w-[21rem] md:max-w-none" />
-              <div className="max-w-[36em] space-y-[1.05em]">
-                <p>
-                  I&apos;m a final-year Computer Science student at FAST-NUCES. I like the full length of a thing: the
-                  messy data at one end, the person tapping the screen at the other.
-                </p>
-                <p>Six Dean&apos;s List semesters so far, graduating June 2027.</p>
-                <p className="text-soft">
-                  Away from the code I&apos;ve been Media Manager, Web Developer and Marketing Lead for university
-                  societies, and I still edit in Photoshop, Illustrator, DaVinci Resolve and CapCut.
-                </p>
+          {/* Clicks fall through to the phone in the photo, except on the letters and links. */}
+          <div className="intro-words pad pointer-events-none relative z-[2] pt-[84px] max-md:static max-md:pt-[86px] [&_.letter]:pointer-events-auto [&_a]:pointer-events-auto">
+            <h1 aria-label="Kirsh Talreja" className="relative z-[2] text-[clamp(58px,11.4vw,168px)]">
+              <CutOut word="kirsh" />
+              <CutOut word="talreja" className="ml-[.2em] mt-[.06em] !gap-[.03em] max-md:ml-0" />
+            </h1>
+            <p
+              aria-hidden="true"
+              className="ml-2.5 mt-3.5 w-fit -rotate-2 font-marker text-[19px] leading-none max-md:hidden"
+            >
+              go on, move the letters. the phone works too
+            </p>
+            <div className="relative mt-[34px] flex max-w-[520px] flex-col gap-4 max-md:absolute max-md:bottom-16 max-md:left-4 max-md:right-[60px] max-md:z-[2] max-md:mt-0">
+              <p className="strip -rotate-1">
+                <span>
+                  AI and full-stack engineer in Karachi. I train the model, then build the app people use it through.
+                </span>
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                <a className="dymo" href="#work">
+                  SEE THE WORK
+                </a>
+                <a className="dymo dymo-off" href="/assets/resume.pdf" target="_blank" rel="noopener">
+                  RÉSUMÉ (PDF)
+                </a>
               </div>
             </div>
-            <h2 id="about" className="-ml-[0.04em] mt-12 text-about tracking-[-0.055em] md:mt-[4.2vw]">
-              about
+          </div>
+        </section>
+
+        <section aria-label="About" className="relative z-[1] -mt-[46px]">
+          <Torn under="paper-white torn-3" over="paper-pink torn-1" className="inset-x-0 inset-y-2.5" />
+          <div className="pad relative pb-[130px] pt-[120px]">
+            <Headline />
+            <div className="mt-16 grid grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-x-[60px] gap-y-9 max-md:grid-cols-[minmax(0,1fr)]">
+              <p className="strip rotate-[.6deg]">
+                <span>
+                  I&apos;m a final-year Computer Science student at FAST-NUCES. I like the full length of a thing: the
+                  messy data at one end, the person tapping the screen at the other.
+                </span>
+              </p>
+              <p className="strip -rotate-1">
+                <span>
+                  Six Dean&apos;s List semesters so far. Away from the code I&apos;ve been Media Manager, Web Developer
+                  and Marketing Lead for university societies, and I still edit in Photoshop, Illustrator, DaVinci
+                  Resolve and CapCut.
+                </span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" aria-label="Work" className="relative">
+          <div className="pad pb-[120px] pt-[110px]">
+            <h2 aria-label="Work" className="mb-[46px] text-[clamp(64px,9vw,132px)]">
+              <CutOut word="work" />
             </h2>
+            <Work />
           </div>
         </section>
 
-        <section id="work" className="band mt-28 scroll-mt-10 md:mt-[13.5vw]">
-          <h2 className="mb-4 font-medium">Work</h2>
-          <Work />
-        </section>
-
-        <section id="skills" className="band mt-24 scroll-mt-10 md:mt-[7.4vw]">
-          <div className="mb-6">
-            <h2 className="font-medium">Skills</h2>
-            <p className="text-small text-faint">Bold is advanced, light is proficient.</p>
-          </div>
-          <Skills />
-        </section>
-
-        <section id="experience" className="band mt-24 scroll-mt-10 md:mt-[13vw]">
-          <h2 className="mb-4 font-medium">Experience</h2>
-          <div>
-            <Rule />
-            <ul>
-              {experience.map((role) => (
-                <li key={role.company}>
-                  <div className="grid gap-x-8 gap-y-4 py-6 md:grid-cols-[1.285fr_1fr] md:gap-0 md:pb-[1.95vw] md:pt-[2vw]">
-                    <div>
-                      <h3 className="text-title font-medium tracking-[-0.03em]">{role.company}</h3>
-                      <p className="mt-1">{role.title}</p>
-                    </div>
-                    <div>
-                      <p>{role.dates}</p>
-                      <p className="mt-1 text-soft">{role.summary}</p>
-                    </div>
-                  </div>
-                  <Rule />
-                </li>
-              ))}
-            </ul>
+        <section id="skills" aria-label="Skills" className="relative">
+          <Torn under="paper-white torn-1" over="paper-black torn-3" />
+          <div className="pad relative pb-[130px] pt-[120px] text-white">
+            <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+              <h2 className="font-anton text-[clamp(62px,9vw,134px)] uppercase leading-[.95]">Skills</h2>
+              <BadgeKey />
+            </div>
+            <Badges />
           </div>
         </section>
 
-        <section id="contact" className="band relative z-[1] mt-28 scroll-mt-10 md:mt-[16vw]">
-          <h2 className="mb-4 font-medium">Contact</h2>
-          <div className="text-contact font-medium tracking-[-0.045em]">
-            <details className="group">
-              <summary className="w-fit text-ghost transition-colors duration-300 hover:text-ink group-open:text-ink">
-                Drop me a line
-              </summary>
-              <ContactForm />
-            </details>
-            <ul>
-              {CONTACT_LINKS.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="transition-colors duration-300 hover:text-widow">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+        <section id="experience" aria-label="Experience" className="relative">
+          <div className="pad pb-[130px] pt-[120px]">
+            <div className="relative mx-auto max-w-[1040px] -rotate-[1.2deg] drop-shadow-[6px_8px_0_rgba(0,0,0,.28)]">
+              <div className="paper-white scrap-2 px-16 pb-[70px] pt-[62px] max-md:px-6 max-md:py-11">
+                <h2 className="text-[22px] leading-none">Set list, also known as experience</h2>
+                <ul className="mt-11 flex flex-col gap-11">
+                  {experience.map(({ company, title, dates, summary }, i) => (
+                    <li key={company} className="gig" data-reveal="gig">
+                      <h3
+                        className={`w-fit pr-[.15em] font-marker text-[clamp(40px,5.6vw,78px)] leading-none ${GIG_TILTS[i % 3]}`}
+                      >
+                        {company}
+                      </h3>
+                      <p className="mt-3 max-w-[44em]">
+                        <span className="highlight">
+                          {title}, {dates}.
+                        </span>{" "}
+                        {summary}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <span aria-hidden="true" className="tape -left-[34px] top-2 -rotate-[42deg]" />
+              <span aria-hidden="true" className="tape -right-[34px] top-2.5 rotate-[42deg]" />
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" aria-label="Contact" className="relative overflow-hidden">
+          <div aria-hidden="true" className="absolute inset-x-0 -bottom-10 top-0">
+            <Torn under="paper-white torn-2" over="paper-black torn-1" className="inset-x-0 bottom-0 top-[9px]" />
+          </div>
+          <div className="pad relative pb-10 pt-[130px]">
+            <div className="relative mx-auto max-w-[1100px] rotate-1">
+              <div className="flex max-md:flex-col">
+                <div className="paper-yellow min-w-0 flex-1 pb-[62px] pl-[clamp(20px,4vw,56px)] pr-5 pt-[76px]">
+                  <h2
+                    aria-label="Drop me a line"
+                    data-reveal="drop"
+                    className="flex flex-col gap-[.1em] text-[clamp(46px,7vw,104px)]"
+                  >
+                    <CutOut word="dropMe" className="flex-wrap" />
+                    <CutOut word="aLine" className="flex-wrap" />
+                  </h2>
+                  <p className="mt-10 text-[clamp(15px,2.5vw,36px)] leading-[1.2] [overflow-wrap:anywhere]">
+                    <a className="underline" href="mailto:kirshtalreja409@gmail.com">
+                      kirshtalreja409@gmail.com
+                    </a>
+                  </p>
+                  <p className="mt-3.5 -rotate-1 font-marker text-[22px] leading-[1.2]">or tear one off</p>
+                </div>
+                <Stubs />
+              </div>
+              <span aria-hidden="true" className="tape tape-pink -top-4 left-[45%] -rotate-3" />
+            </div>
+            <footer className="flex flex-wrap justify-between gap-x-6 gap-y-3 pt-[90px] text-white">
+              <span>© 2026 Kirsh Talreja. Photocopy freely.</span>
+              <a href="#top" className="underline">
+                Climb back up
+              </a>
+            </footer>
           </div>
         </section>
       </main>
-
-      <footer className="relative mt-24 pt-[60vw] text-small text-soft md:mt-0 md:pt-[11.6vw]">
-        <svg
-          viewBox={`0 0 ${CORNER_BOX.width} ${CORNER_BOX.height}`}
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 w-[70vw] text-ink md:bottom-[1vw] md:w-[29.2vw]"
-        >
-          <path d={drawWeb(cornerWeb())} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" />
-        </svg>
-        <div className="band relative pb-6 md:pb-[3.6vw]">
-          <div className="flex justify-end gap-6 md:col-start-2 md:justify-between">
-            <p className="bg-paper px-1 md:px-0">© 2026 Kirsh Talreja</p>
-            <a href="#top" className="link bg-paper px-1 decoration-transparent md:px-0 hover:decoration-current">
-              Climb back up
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -1,26 +1,34 @@
 # kirsh-portfolio
 
 
-A personal portfolio site with a recurring spider and web visual theme.
+A personal portfolio site made to look like a photocopied punk zine, with a spider and web running through it.
 
 ## Language
 
 **Web**:
-A line-drawn cobweb: the full one behind the hero, and the corner one in the footer.
+The cobweb scratched into the black paper behind the hero, played as three flickering takes.
 _Avoid_: web decoration, spider graphic.
 
 **Spider**:
-The black widow hanging on a thread in the right margin. It walks its thread to keep pace with the scroll, visits the Work row under the cursor, and backs away when the cursor gets close.
+The safety-pin spider hanging on a thread in the right margin. It keeps pace with the scroll and backs away when the cursor gets close.
 _Avoid_: Character Dangle, hanging spiderman.
 
-**Figure**:
-One of the three small drawings under the hero, each showing what a lead project does and linking to its row in Work.
+**Cut-out**:
+A ransom-note word. Its letters keep swapping onto new scraps of paper and can be dragged about.
+_Avoid_: logo, letter tiles.
+
+**Flyer**:
+One of the taped-up posters under Work, each picturing a project and opening its Note.
 _Avoid_: thumbnail, project card.
 
+**Note**:
+A project's sheet in the pile under the flyers. Swiping it, or pressing Next, tosses it off the pile.
+_Avoid_: slide, modal.
+
 **Demo**:
-The small working sketch inside an open Work row. It illustrates the project in the browser and never runs the real one.
+The small working sketch on a Note. It illustrates the project in the browser and never runs the real one.
 _Avoid_: preview, simulation.
 
-**Rule**:
-A dividing line that twangs like a plucked thread when the cursor crosses it.
-_Avoid_: border, divider.
+**Stub**:
+A tear-off contact link on the flyer in Contact.
+_Avoid_: tab, button.
