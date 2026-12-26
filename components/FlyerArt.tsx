@@ -38,15 +38,15 @@ function Signature() {
 function Keywords() {
   const delay = (d: string) => ({ "--d": d }) as CSSProperties;
   return (
-    <span aria-hidden="true" className="block px-5 pt-[26px]">
-      <span className="hop block font-blackletter text-[82px] font-bold leading-none" style={delay("0s")}>
+    <span aria-hidden="true" className="block px-5 pt-[calc(20*var(--u))]">
+      <span className="hop block font-blackletter text-[calc(66*var(--u))] font-bold leading-none" style={delay("0s")}>
         Agar
       </span>
-      <span className="hop block font-slab text-[56px] leading-[1.05] text-yellow" style={delay("0.12s")}>
+      <span className="hop block font-slab text-[calc(46*var(--u))] leading-[1.05] text-yellow" style={delay("0.12s")}>
         JabTak
       </span>
       <span
-        className="hop inline-block -rotate-3 bg-pink px-3 py-1.5 font-marker text-[62px] leading-none text-ink"
+        className="hop inline-block -rotate-3 bg-pink px-3 py-[calc(5*var(--u))] font-marker text-[calc(50*var(--u))] leading-none text-ink"
         style={delay("0.24s")}
       >
         Dikhao!
@@ -120,7 +120,7 @@ function Eye() {
 
 function Permissions() {
   return (
-    <span aria-hidden="true" className="block px-7 pt-[30px] font-anton text-[clamp(56px,6.2vw,88px)] leading-[1.04]">
+    <span aria-hidden="true" className="block px-7 pt-[calc(22*var(--u))] font-anton text-[max(52px,min(6.2vw,calc(80*var(--u))))] leading-[1.04]">
       VIEW
       <br />
       <span className="strike">EDIT DELETE</span>

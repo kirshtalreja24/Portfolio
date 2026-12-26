@@ -49,7 +49,7 @@ export function HandwritingDemo() {
           className="field"
         />
       </label>
-      <svg role="img" aria-label={`Handwritten: ${text}`} viewBox={`0 0 ${PAGE.width} ${PAGE.height}`} className="w-full">
+      <svg role="img" aria-label={`Handwritten: ${text}`} viewBox={`0 0 ${PAGE.width} ${PAGE.height}`} className="w-full md:max-h-[calc(310*var(--u))]">
         <g fill="none" stroke="currentColor" strokeWidth={HANDS[hand].pen} strokeLinecap="round" strokeLinejoin="round">
           {strokes.map((d, i) => (
             <path
@@ -90,7 +90,7 @@ function Tree({ program, source }: { program: Program; source: string }) {
   const x = (n: { x: number }) => (leaves < 2 ? 280 : 40 + n.x * (480 / (leaves - 1)));
   const y = (n: { depth: number }) => 26 + n.depth * (depth ? Math.min(74, 218 / depth) : 0);
   return (
-    <svg role="img" aria-label={`Syntax tree for ${source}`} viewBox="0 0 560 270" className="w-full">
+    <svg role="img" aria-label={`Syntax tree for ${source}`} viewBox="0 0 560 270" className="w-full md:max-h-[calc(240*var(--u))]">
       {links.map(([a, b], i) => (
         <path
           key={i}
@@ -131,7 +131,7 @@ function Stage({ program, stage, source }: { program: Program; stage: number; so
   if (stage === 1) return <Tree program={program} source={source} />;
   if (stage === 4) {
     return (
-      <p className="font-anton text-[clamp(90px,12vw,170px)] leading-none [overflow-wrap:anywhere]">
+      <p className="font-anton text-[max(90px,min(12vw,calc(170*var(--u))))] leading-none [overflow-wrap:anywhere]">
         {program.output}
       </p>
     );
@@ -155,7 +155,7 @@ export function CompilerDemo() {
 
   return (
     <div className="flex min-w-0 flex-col gap-[18px]">
-      <div className="text-[22px] leading-[1.6]">
+      <div className="text-[max(18px,min(22px,calc(26*var(--u))))] leading-[1.6]">
         <p>Adad x = 10;</p>
         <p>Adad y = 20;</p>
         <label className="flex items-baseline gap-2">
@@ -176,7 +176,7 @@ export function CompilerDemo() {
         <p>Dikhao(z);</p>
       </div>
       <Choices names={STAGES.map((s) => s.name)} picked={stage} onPick={setStage} />
-      <div className="min-h-[270px]" aria-live="polite">
+      <div className="min-h-[calc(240*var(--u))]" aria-live="polite">
         {"error" in program ? (
           <p className="text-[22px] text-magenta">{program.error}</p>
         ) : (
@@ -202,7 +202,7 @@ export function RatingsDemo() {
       <div
         role="img"
         aria-label={`Grid of users against films. Black dots are known ratings${filled ? ", pink dots are predicted ones" : ""}.`}
-        className="grid w-full grid-cols-[repeat(14,minmax(0,1fr))] gap-0.5"
+        className="grid w-full md:max-w-[calc(600*var(--u))] grid-cols-[repeat(14,minmax(0,1fr))] gap-0.5"
       >
         {CELLS.map(({ known, scale, delay }, i) => (
           <span
@@ -241,7 +241,7 @@ export function GradesDemo() {
   const [balanced, setBalanced] = useState(false);
   return (
     <div className="flex min-w-0 flex-col items-start gap-5">
-      <ul className="w-full space-y-4">
+      <ul className="w-full space-y-[calc(16*var(--u))]">
         {GRADES.map(([name, count]) => {
           const real = (count / MOST) * 100;
           return (
@@ -250,7 +250,7 @@ export function GradesDemo() {
                 <span>{name}</span>
                 <span>{count.toLocaleString("en-US")}</span>
               </span>
-              <span className="mt-1 flex h-6">
+              <span className="mt-1 flex h-[calc(24*var(--u))]">
                 <span className="paper-black" style={{ width: `${real}%` }} />
                 <span
                   className="paper-pink transition-[width] duration-700 ease-settle"
@@ -278,7 +278,7 @@ export function RolesDemo() {
     <div className="flex min-w-0 flex-col gap-4">
       <Choices names={ROLES} picked={role} onPick={setRole} />
       <ul
-        className="flex flex-col items-start font-anton text-[74px] uppercase leading-[1.06]"
+        className="flex flex-col items-start font-anton text-[calc(74*var(--u))] uppercase leading-[1.06]"
         aria-live="polite"
       >
         {ACTIONS.map((action, i) => {

@@ -36,10 +36,10 @@ export default function Home() {
       <Spider />
 
       <main>
-        <section aria-label="Introduction" className="relative min-h-[930px] overflow-hidden max-md:min-h-[1010px]">
+        <section aria-label="Introduction" className="relative min-h-[calc(100svh+46px)] overflow-hidden">
           <div
             aria-hidden="true"
-            className="absolute left-[42%] top-[-50px] h-[860px] w-[64%] rotate-[2.4deg] max-md:left-[-6%] max-md:top-[300px] max-md:h-[620px] max-md:w-[112%]"
+            className="absolute left-[42%] top-[-50px] h-[calc(100%-20px)] w-[64%] rotate-[2.4deg] max-md:left-[-6%] max-md:top-[264px] max-md:h-[calc(100%-320px)] max-md:w-[112%]"
           >
             <Torn under="paper-white torn-1" over="paper-black torn-2" />
             <svg
@@ -57,7 +57,7 @@ export default function Home() {
           <Photo />
           <div
             aria-hidden="true"
-            className="burst absolute right-[7.5%] top-[108px] flex h-[168px] w-[168px] rotate-[13deg] items-center justify-center text-center font-marker text-[27px] leading-none max-md:right-1.5 max-md:top-[366px] max-md:h-28 max-md:w-28 max-md:text-[19px]"
+            className="burst absolute right-[7.5%] top-[calc(108*var(--u))] flex h-[calc(168*var(--u))] w-[calc(168*var(--u))] rotate-[13deg] items-center justify-center text-center font-marker text-[calc(27*var(--u))] leading-none max-md:right-1.5 max-md:top-[290px] max-md:h-28 max-md:w-28 max-md:text-[19px]"
           >
             <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
               <path d={STAR} fill="#f3fb3c" stroke="#0e0e0e" strokeWidth="1.6" />
@@ -84,8 +84,8 @@ export default function Home() {
           </header>
 
           {/* Clicks fall through to the phone in the photo, except on the letters and links. */}
-          <div className="intro-words pad pointer-events-none relative z-[2] pt-[84px] max-md:static max-md:pt-[86px] [&_.letter]:pointer-events-auto [&_a]:pointer-events-auto">
-            <h1 aria-label="Kirsh Talreja" className="relative z-[2] text-[clamp(58px,11.4vw,168px)]">
+          <div className="intro-words pad pointer-events-none relative z-[2] pt-[calc(70*var(--u))] max-md:static max-md:pt-6 [&_.letter]:pointer-events-auto [&_a]:pointer-events-auto">
+            <h1 aria-label="Kirsh Talreja" className="relative z-[2] text-[max(58px,min(11.4vw,calc(168*var(--u))))]">
               <CutOut word="kirsh" />
               <CutOut word="talreja" className="ml-[.2em] mt-[.06em] !gap-[.03em] max-md:ml-0" />
             </h1>
@@ -95,17 +95,17 @@ export default function Home() {
             >
               go on, move the letters. the phone works too
             </p>
-            <div className="relative mt-[34px] flex max-w-[520px] flex-col gap-4 max-md:absolute max-md:bottom-16 max-md:left-4 max-md:right-[60px] max-md:z-[2] max-md:mt-0">
-              <p className="strip -rotate-1">
+            <div className="relative mt-[calc(30*var(--u))] flex max-w-[520px] flex-col gap-4 max-md:absolute max-md:inset-x-4 max-md:bottom-[62px] max-md:z-[2] max-md:mt-0">
+              <p className="strip -rotate-1 max-md:text-base max-md:leading-[1.95]">
                 <span>
                   AI and full-stack engineer in Karachi. I train the model, then build the app people use it through.
                 </span>
               </p>
               <div className="flex flex-wrap gap-2.5">
-                <a className="dymo" href="#work">
+                <a className="dymo max-md:text-[15px]" href="#work">
                   SEE THE WORK
                 </a>
-                <a className="dymo dymo-off" href="/assets/resume.pdf" target="_blank" rel="noopener">
+                <a className="dymo dymo-off max-md:text-[15px]" href="/assets/resume.pdf" target="_blank" rel="noopener">
                   RÉSUMÉ (PDF)
                 </a>
               </div>
@@ -115,9 +115,9 @@ export default function Home() {
 
         <section aria-label="About" className="relative z-[1] -mt-[46px]">
           <Torn under="paper-white torn-3" over="paper-pink torn-1" className="inset-x-0 inset-y-2.5" />
-          <div className="pad relative pb-[130px] pt-[120px]">
+          <div className="pad page relative py-[calc(80*var(--u))]">
             <Headline />
-            <div className="mt-16 grid grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-x-[60px] gap-y-9 max-md:grid-cols-[minmax(0,1fr)]">
+            <div className="mt-[calc(64*var(--u))] grid grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-x-[60px] gap-y-9 max-md:grid-cols-[minmax(0,1fr)]">
               <p className="strip rotate-[.6deg]">
                 <span>
                   I&apos;m a final-year Computer Science student at FAST-NUCES. I like the full length of a thing: the
@@ -136,19 +136,14 @@ export default function Home() {
         </section>
 
         <section id="work" aria-label="Work" className="relative">
-          <div className="pad pb-[120px] pt-[110px]">
-            <h2 aria-label="Work" className="mb-[46px] text-[clamp(64px,9vw,132px)]">
-              <CutOut word="work" />
-            </h2>
-            <Work />
-          </div>
+          <Work />
         </section>
 
         <section id="skills" aria-label="Skills" className="relative">
           <Torn under="paper-white torn-1" over="paper-black torn-3" />
-          <div className="pad relative pb-[130px] pt-[120px] text-white">
+          <div className="pad page relative py-[calc(74*var(--u))] text-white">
             <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-              <h2 className="font-anton text-[clamp(62px,9vw,134px)] uppercase leading-[.95]">Skills</h2>
+              <h2 className="font-anton text-[max(62px,min(9vw,calc(134*var(--u))))] uppercase leading-[.95]">Skills</h2>
               <BadgeKey />
             </div>
             <Badges />
@@ -156,19 +151,19 @@ export default function Home() {
         </section>
 
         <section id="experience" aria-label="Experience" className="relative">
-          <div className="pad pb-[130px] pt-[120px]">
-            <div className="relative mx-auto max-w-[1040px] -rotate-[1.2deg] drop-shadow-[6px_8px_0_rgba(0,0,0,.28)]">
-              <div className="paper-white scrap-2 px-16 pb-[70px] pt-[62px] max-md:px-6 max-md:py-11">
+          <div className="pad page py-[calc(54*var(--u))]">
+            <div className="relative mx-auto w-full max-w-[1040px] -rotate-[1.2deg] drop-shadow-[6px_8px_0_rgba(0,0,0,.28)]">
+              <div className="paper-white scrap-2 px-16 pb-[calc(66*var(--u))] pt-[calc(58*var(--u))] max-md:px-6 max-md:py-11">
                 <h2 className="text-[22px] leading-none">Set list, also known as experience</h2>
-                <ul className="mt-11 flex flex-col gap-11">
+                <ul className="mt-[calc(40*var(--u))] flex flex-col gap-[calc(40*var(--u))]">
                   {experience.map(({ company, title, dates, summary }, i) => (
                     <li key={company} className="gig" data-reveal="gig">
                       <h3
-                        className={`w-fit pr-[.15em] font-marker text-[clamp(40px,5.6vw,78px)] leading-none ${GIG_TILTS[i % 3]}`}
+                        className={`w-fit pr-[.15em] font-marker text-[max(40px,min(5.6vw,calc(78*var(--u))))] leading-none ${GIG_TILTS[i % 3]}`}
                       >
                         {company}
                       </h3>
-                      <p className="mt-3 max-w-[44em]">
+                      <p className="mt-[calc(12*var(--u))] max-w-[44em]">
                         <span className="highlight">
                           {title}, {dates}.
                         </span>{" "}
@@ -188,19 +183,19 @@ export default function Home() {
           <div aria-hidden="true" className="absolute inset-x-0 -bottom-10 top-0">
             <Torn under="paper-white torn-2" over="paper-black torn-1" className="inset-x-0 bottom-0 top-[9px]" />
           </div>
-          <div className="pad relative pb-10 pt-[130px]">
-            <div className="relative mx-auto max-w-[1100px] rotate-1">
+          <div className="pad page relative pb-[calc(36*var(--u))] pt-[calc(80*var(--u))]">
+            <div className="relative m-auto w-full max-w-[1100px] rotate-1">
               <div className="flex max-md:flex-col">
-                <div className="paper-yellow min-w-0 flex-1 pb-[62px] pl-[clamp(20px,4vw,56px)] pr-5 pt-[76px]">
+                <div className="paper-yellow min-w-0 flex-1 pb-[calc(62*var(--u))] pl-[clamp(20px,4vw,56px)] pr-5 pt-[calc(76*var(--u))]">
                   <h2
                     aria-label="Drop me a line"
                     data-reveal="drop"
-                    className="flex flex-col gap-[.1em] text-[clamp(46px,7vw,104px)]"
+                    className="flex flex-col gap-[.1em] text-[max(46px,min(7vw,calc(104*var(--u))))]"
                   >
                     <CutOut word="dropMe" className="flex-wrap" />
                     <CutOut word="aLine" className="flex-wrap" />
                   </h2>
-                  <p className="mt-10 text-[clamp(15px,2.5vw,36px)] leading-[1.2] [overflow-wrap:anywhere]">
+                  <p className="mt-[calc(40*var(--u))] text-[clamp(15px,2.5vw,36px)] leading-[1.2] [overflow-wrap:anywhere]">
                     <a className="underline" href="mailto:kirshtalreja409@gmail.com">
                       kirshtalreja409@gmail.com
                     </a>
@@ -211,7 +206,7 @@ export default function Home() {
               </div>
               <span aria-hidden="true" className="tape tape-pink -top-4 left-[45%] -rotate-3" />
             </div>
-            <footer className="flex flex-wrap justify-between gap-x-6 gap-y-3 pt-[90px] text-white">
+            <footer className="flex flex-wrap justify-between gap-x-6 gap-y-3 pt-[calc(56*var(--u))] text-white">
               <span>© 2026 Kirsh Talreja. Photocopy freely.</span>
               <a href="#top" className="underline">
                 Climb back up

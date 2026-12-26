@@ -59,9 +59,9 @@ export default function Photo() {
       <div
         ref={scrap}
         aria-hidden="true"
-        className="photo-scrap paper-pink scrap-1 absolute left-[58%] top-[190px] h-[600px] w-[31%] -rotate-[5deg] max-md:left-[16%] max-md:top-[430px] max-md:h-[560px] max-md:w-[74%]"
+        className="photo-scrap paper-pink scrap-1 absolute left-[58%] top-[calc(190*var(--u))] h-[calc(100%-330*var(--u))] w-[31%] -rotate-[5deg] max-md:left-[16%] max-md:top-[330px] max-md:h-[calc(100%-370px)] max-md:w-[74%]"
       />
-      <div className="absolute bottom-0 right-[12.5%] w-[clamp(400px,39.6vw,570px)] max-md:inset-x-0 max-md:mx-auto max-md:w-[400px]">
+      <div className="absolute bottom-0 right-[12.5%] w-[min(39.6vw,calc(570*var(--u)))] max-md:inset-x-0 max-md:mx-auto max-md:w-[min(400px,calc((100svh-225px)*0.667))]">
         {/* eslint-disable-next-line @next/next/no-img-element -- already a sized webp; next/image would re-encode the halftone */}
         <img
           ref={photo}

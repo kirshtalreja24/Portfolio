@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { projects } from "@/data/projects";
 import { prefersReducedMotion } from "@/lib/motion";
 import { CompilerDemo, GradesDemo, HandwritingDemo, RatingsDemo, RolesDemo } from "./Demos";
+import CutOut from "./CutOut";
 import { FLYER_ART } from "./FlyerArt";
 
 interface Look {
@@ -24,8 +25,8 @@ const LOOKS: Record<string, Look> = {
   inkmimic: {
     Art: FLYER_ART.inkmimic,
     Demo: HandwritingDemo,
-    flyer: "flex-[5_1_380px] -rotate-[1.6deg]",
-    height: "h-[390px]",
+    flyer: "flex-[5_1_34%] max-md:basis-full -rotate-[1.6deg]",
+    height: "h-[calc(320*var(--u))]",
     paper: "paper-white scrap-1",
     caption: "paper-black text-white",
     tape: "left-[34%] -rotate-[4deg]",
@@ -34,8 +35,8 @@ const LOOKS: Record<string, Look> = {
   "urdu-compiler": {
     Art: FLYER_ART["urdu-compiler"],
     Demo: CompilerDemo,
-    flyer: "mt-[26px] flex-[4_1_330px] rotate-[1.8deg]",
-    height: "h-[390px]",
+    flyer: "mt-[calc(26*var(--u))] flex-[4_1_27%] max-md:basis-full rotate-[1.8deg]",
+    height: "h-[calc(320*var(--u))]",
     paper: "paper-black scrap-2 text-white",
     caption: "paper-yellow text-ink",
     tape: "tape-pink left-[40%] rotate-3",
@@ -44,8 +45,8 @@ const LOOKS: Record<string, Look> = {
   "cgan-recommender": {
     Art: FLYER_ART["cgan-recommender"],
     Demo: RatingsDemo,
-    flyer: "flex-[4_1_330px] -rotate-[.8deg]",
-    height: "h-[390px]",
+    flyer: "flex-[4_1_27%] max-md:basis-full -rotate-[.8deg]",
+    height: "h-[calc(320*var(--u))]",
     paper: "paper-pink scrap-1",
     caption: "paper-white",
     tape: "left-[30%] -rotate-2",
@@ -54,8 +55,8 @@ const LOOKS: Record<string, Look> = {
   "retinal-cgan": {
     Art: FLYER_ART["retinal-cgan"],
     Demo: GradesDemo,
-    flyer: "flex-[5_1_420px] rotate-[1.2deg]",
-    height: "h-[350px]",
+    flyer: "flex-[5_1_40%] max-md:basis-full rotate-[1.2deg]",
+    height: "h-[calc(290*var(--u))]",
     paper: "paper-yellow scrap-2",
     caption: "paper-black text-white",
     tape: "tape-pink left-[44%] rotate-2",
@@ -64,8 +65,8 @@ const LOOKS: Record<string, Look> = {
   wanderlust: {
     Art: FLYER_ART.wanderlust,
     Demo: RolesDemo,
-    flyer: "mt-3.5 flex-[5_1_420px] -rotate-[1.3deg]",
-    height: "h-[350px]",
+    flyer: "mt-[calc(14*var(--u))] flex-[5_1_40%] max-md:basis-full -rotate-[1.3deg]",
+    height: "h-[calc(290*var(--u))]",
     paper: "paper-white scrap-1",
     caption: "paper-pink",
     tape: "left-[38%] -rotate-3",
@@ -185,14 +186,18 @@ export default function Work() {
   const pick = (i: number) => {
     turn(i);
     window.scrollBy({
-      top: pile.current!.getBoundingClientRect().top - 40,
+      top: pile.current!.getBoundingClientRect().top,
       behavior: prefersReducedMotion() ? "instant" : "smooth",
     });
   };
 
   return (
     <>
-      <div className="flex flex-wrap items-start gap-x-[26px] gap-y-[34px]">
+      <div className="pad page py-[calc(34*var(--u))]">
+        <h2 aria-label="Work" className="mb-[calc(28*var(--u))] text-[max(64px,min(9vw,calc(100*var(--u))))]">
+          <CutOut word="work" />
+        </h2>
+        <div className="flex flex-wrap items-start gap-x-[26px] gap-y-[calc(30*var(--u))]">
         {projects.map(({ id, title, tagline }, i) => {
           const { Art, flyer, height, paper, caption, tape } = LOOKS[id];
           return (
@@ -206,7 +211,7 @@ export default function Work() {
             >
               <span className={`flex flex-col justify-between ${height} ${paper}`}>
                 <Art />
-                <span className={`block px-7 pb-5 pt-4 ${caption}`}>
+                <span className={`block px-7 pb-[calc(18*var(--u))] pt-[calc(13*var(--u))] ${caption}`}>
                   <span className="name">{title}</span>
                   {tagline}
                 </span>
@@ -215,9 +220,10 @@ export default function Work() {
             </button>
           );
         })}
+        </div>
       </div>
 
-      <div ref={pile} role="group" aria-label="Project notes" className="relative mt-[76px]">
+      <div ref={pile} role="group" aria-label="Project notes" className="pad page relative py-[calc(30*var(--u))]">
         <div className="-mb-6 flex items-end gap-1.5 px-11 max-md:hidden">
           {projects.map(({ id, title }, i) => (
             <button
@@ -244,8 +250,8 @@ export default function Work() {
             </div>
           </div>
           <div ref={note} className="note" onPointerDown={lift}>
-            <div className="paper-white torn-3 sheet-pad min-h-[690px] max-md:min-h-0">
-              <div className="mb-[34px] flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 max-md:mb-[26px]">
+            <div className="paper-white torn-3 sheet-pad min-h-[calc(690*var(--u))] max-md:min-h-0">
+              <div className="mb-[calc(24*var(--u))] flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 max-md:mb-[26px]">
                 <p aria-live="polite">
                   Note {open + 1} of {COUNT}
                   <span className="max-md:hidden">. Swipe it off the pile.</span>

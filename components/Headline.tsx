@@ -39,7 +39,7 @@ export default function Headline() {
       aria-label="Messy data in. Real app out."
       onPointerEnter={replay}
       onClick={replay}
-      className="w-fit -rotate-2 font-anton text-[clamp(62px,12.2vw,182px)] uppercase leading-[.92] tracking-[-.01em] max-md:text-[13vw]"
+      className="w-fit -rotate-2 font-anton text-[max(62px,min(12.2vw,calc(182*var(--u))))] uppercase leading-[.92] tracking-[-.01em] max-md:text-[13vw]"
     >
       <span aria-hidden="true" className="block whitespace-nowrap">
         {MESSY.map(({ char, style }, i) => (
