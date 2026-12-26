@@ -24,7 +24,7 @@ const fonts = [elite, anton, marker, slab, abril, bowlby, mono, blackletter].map
 
 const title = "Kirsh Talreja";
 const description =
-  "AI and full-stack engineer in Karachi. I train the model, then build the app people use it through.";
+  "AI and full-stack engineer in Karachi. I train the model, then build the app you hold in your hand.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kirshtalreja.dev"),

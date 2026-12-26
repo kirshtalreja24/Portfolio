@@ -48,7 +48,7 @@ const BADGES = skillGroups
 export function BadgeKey() {
   return (
     <div className="flex flex-col gap-2.5">
-      <p>Big badge: advanced. Small badge: proficient.</p>
+      <p>Big: I&apos;d bet a deadline on it. Small: I get by.</p>
       <div className="flex flex-wrap gap-x-5 gap-y-1.5">
         {skillGroups.map(({ name }) => (
           <span key={name} className="flex items-center gap-2">

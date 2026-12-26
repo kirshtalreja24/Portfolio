@@ -70,7 +70,7 @@ export function HandwritingDemo() {
           setHand(i);
         }}
       />
-      <Note>A small sketch of the idea, drawn in your browser. The real model learns from your own samples.</Note>
+      <Note>A sketch, drawn in your browser. The real model copies your hand instead of these three.</Note>
     </div>
   );
 }
@@ -183,7 +183,7 @@ export function CompilerDemo() {
           <Stage key={source} program={program} stage={stage} source={source} />
         )}
       </div>
-      <Note>{STAGES[stage].says} This is a browser sketch of the real compiler, for sums only.</Note>
+      <Note>{STAGES[stage].says} A browser sketch of the real compiler, for sums only.</Note>
     </div>
   );
 }
@@ -218,10 +218,10 @@ export function RatingsDemo() {
         ))}
       </div>
       <button type="button" className="dymo uppercase" onClick={() => setFilled(!filled)}>
-        {filled ? "Back to known ratings" : "Predict the missing ratings"}
+        {filled ? "Back to what we know" : "Guess the rest"}
       </button>
       <Note>
-        Each row is a user, each column a film, and a bigger dot is a higher rating. Illustrative values.
+        Rows are people, columns are films. Black is what they told us, pink is the model&apos;s guess, and bigger means they&apos;d like it more. Made-up values.
       </Note>
     </div>
   );
@@ -264,7 +264,7 @@ export function GradesDemo() {
       <button type="button" className="dymo uppercase" onClick={() => setBalanced(!balanced)}>
         {balanced ? "Show real images only" : "Balance the grades"}
       </button>
-      <Note>Black is real images per grade in APTOS 2019. Pink is the gap synthetic ones can fill.</Note>
+      <Note>Black is real images per grade in APTOS 2019. Pink is the gap we tried to fill with drawn ones.</Note>
     </div>
   );
 }
@@ -295,7 +295,7 @@ export function RolesDemo() {
           );
         })}
       </ul>
-      <Note>Pick who&apos;s signed in to see what they can do to a listing.</Note>
+      <Note>Switch who&apos;s signed in and watch what they&apos;re allowed to touch.</Note>
     </div>
   );
 }

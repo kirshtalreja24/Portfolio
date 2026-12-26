@@ -13,18 +13,18 @@ export const projects: Project[] = [
   {
     id: "inkmimic",
     title: "InkMimic",
-    tagline: "Learns your handwriting",
+    tagline: "Forges your handwriting, politely",
     description:
-      "My final-year project. You give it samples of your writing and a stroke-level diffusion model picks up the style, then turns typed text into pages that look like yours. It runs on the web and on phones over one FastAPI backend.",
+      "Photograph a page of your writing, type an essay, and get the essay back in your hand. A diffusion model draws it stroke by stroke, the way a pen would, then lays it out over full pages. It's my final-year project, with a web app and a phone app sharing one FastAPI backend.",
     stack: ["Python", "PyTorch", "FastAPI", "React", "React Native", "Supabase"],
     link: "https://github.com/kirshtalreja24/InkMimmic",
   },
   {
     id: "urdu-compiler",
     title: "Urdu Compiler",
-    tagline: "Code in Roman Urdu",
+    tagline: "If, while and print, in Roman Urdu",
     description:
-      "A small language where Agar means if, JabTak means while and Dikhao prints. I wrote all six stages of the compiler behind it, from reading the first character to running the optimised program.",
+      "What if your first language was the programming language? Here Agar means if, JabTak means while and Dikhao prints. I built all six stages by hand in Python: it reads the code, checks the types, folds away sums it can do early, then runs what's left.",
     stack: ["Python", "Streamlit"],
     link: "https://github.com/kirshtalreja24/urdu-compiler",
   },
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     title: "CGAN Recommender",
     tagline: "Two networks, one argument",
     description:
-      "A conditional GAN trained on MovieLens 100K. The generator guesses the ratings a user hasn't given and the discriminator tries to catch it out. New users rate a few films first, so nobody starts cold.",
+      "Two neural networks argue about your taste in films. One proposes something you might like, the other calls out the fakes, and both improve until the picks look real. Trained on MovieLens 100K. New here? Rate a few films first and it learns you too.",
     stack: ["Python", "PyTorch", "Streamlit"],
     link: "https://github.com/kirshtalreja24/cgan-based-movie-recommender-system",
   },
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     title: "Retinal CGAN",
     tagline: "Fake eyes, for real medicine",
     description:
-      "Severe diabetic retinopathy is rare in training data, so graders learn it badly. This class-conditional GAN generates retinal fundus images for the under-represented grades of the APTOS 2019 set.",
+      "The worst grades of diabetic eye disease are the ones with the fewest photos to learn from. So two of us trained a GAN to draw more. Its images were better and more varied than our VAE baseline's, but they didn't make the grading model any better. We put that in the report too.",
     stack: ["Python", "Jupyter"],
     link: "https://github.com/kirshtalreja24/retinal-cgan-dr",
   },
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     title: "WanderLust",
     tagline: "You travel. I check your permissions.",
     description:
-      "A full-stack travel app on MongoDB, Express and Node. Listings carry Cloudinary photos and Mapbox maps, Passport.js handles sign-in, and every action checks who's asking.",
+      "Post a place, pin it on a map, and trust that no stranger can edit it. A full-stack travel app where every request has to prove who sent it. Passport.js handles sign-in, Mapbox the maps and Cloudinary the photos, all in a tidy MVC codebase.",
     stack: ["Node.js", "Express", "MongoDB", "EJS", "Passport.js"],
     link: "https://github.com/kirshtalreja24/WANDERLUST",
   },

@@ -99,7 +99,7 @@ export default function Home() {
             <div className="relative mt-[calc(30*var(--u))] flex max-w-[520px] flex-col gap-4 max-md:absolute max-md:inset-x-4 max-md:bottom-[62px] max-md:z-[2] max-md:mt-0">
               <p className="strip -rotate-1 max-md:text-base max-md:leading-[1.95]">
                 <span>
-                  AI and full-stack engineer in Karachi. I train the model, then build the app people use it through.
+                  AI and full-stack engineer in Karachi. I train the model, then build the app you hold in your hand.
                 </span>
               </p>
               <div className="flex flex-wrap gap-2.5">
@@ -121,15 +121,16 @@ export default function Home() {
             <div className="mt-[calc(64*var(--u))] grid grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-x-[60px] gap-y-9 max-md:grid-cols-[minmax(0,1fr)]">
               <p className="strip rotate-[.6deg]">
                 <span>
-                  I&apos;m a final-year Computer Science student at FAST-NUCES. I like the full length of a thing: the
-                  messy data at one end, the person tapping the screen at the other.
+                  I&apos;m Kirsh, a final-year Computer Science student at FAST-NUCES. Give me one end of a project and I
+                  wander off to the other. I want to clean the ugly data, train the model on it, then watch someone use
+                  the app without asking how it works.
                 </span>
               </p>
               <p className="strip -rotate-1">
                 <span>
-                  Six Dean&apos;s List semesters so far. Away from the code I&apos;ve been Media Manager, Web Developer
-                  and Marketing Lead for university societies, and I still edit in Photoshop, Illustrator, DaVinci
-                  Resolve and CapCut.
+                  Six Dean&apos;s List semesters on one side, a pile of posters and video edits on the other. I&apos;ve
+                  been Media Manager, Web Developer and Marketing Lead for university societies, and I&apos;m as happy
+                  in Photoshop, Illustrator, DaVinci Resolve or CapCut as I am in a terminal.
                 </span>
               </p>
             </div>
@@ -164,7 +165,7 @@ export default function Home() {
                       >
                         {company}
                       </h3>
-                      <p className="mt-[calc(12*var(--u))] max-w-[44em]">
+                      <p className="mt-[calc(12*var(--u))] max-w-[54em]">
                         <span className="highlight">
                           {title}, {dates}.
                         </span>{" "}
@@ -196,7 +197,8 @@ export default function Home() {
                     <CutOut word="dropMe" className="flex-wrap" />
                     <CutOut word="aLine" className="flex-wrap" />
                   </h2>
-                  <p className="mt-[calc(40*var(--u))] text-[clamp(15px,2.5vw,36px)] leading-[1.2] [overflow-wrap:anywhere]">
+                  <p className="mt-[calc(32*var(--u))]">Got a role, a project or a strange idea? Tell me about it.</p>
+                  <p className="mt-[calc(14*var(--u))] text-[clamp(15px,2.5vw,36px)] leading-[1.2] [overflow-wrap:anywhere]">
                     <a className="underline" href="mailto:kirshtalreja409@gmail.com">
                       kirshtalreja409@gmail.com
                     </a>
