@@ -32,3 +32,7 @@ _Avoid_: preview, simulation.
 **Stub**:
 A tear-off contact link on the flyer in Contact.
 _Avoid_: tab, button.
+
+**Postcard**:
+The contact form, under the flyer in Contact. It emails Kirsh.
+_Avoid_: message box, modal.

@@ -143,6 +143,18 @@
   .field {
     @apply w-full rounded-none border-[3px] border-ink bg-white px-3 pb-2 pt-3 text-[22px] leading-[1.2] text-ink;
   }
+
+  /* Handwriting lines on the postcard. */
+  .line-field {
+    @apply w-full rounded-none border-b-[3px] border-ink bg-transparent px-1 pb-0.5 pt-1.5 text-[20px] leading-[1.4];
+  }
+  .ruled {
+    --line: max(30px, calc(40 * var(--u)));
+    @apply block w-full resize-none rounded-none px-1 text-[20px];
+    height: calc(7 * var(--line));
+    line-height: var(--line);
+    background: repeating-linear-gradient(transparent 0 calc(var(--line) - 2px), theme("colors.ink") calc(var(--line) - 2px) var(--line)) local;
+  }
 }
 
 /* ---- Cut-out letters ---- */

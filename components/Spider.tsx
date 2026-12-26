@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { createLoop, prefersReducedMotion } from "@/lib/motion";
 
 /** Each leg is an open safety pin: the wire, then its clasp. Mirrored for the other side. */
-const PINS = [
+export const PINS = [
   ["M70 62 L96 74 a4.5 4.5 0 1 0 5 -6 L104 104", "M103 106 L105 113"],
   ["M72 56 L104 52 a4.5 4.5 0 1 0 3 -7 L118 80", "M118 82 L120 89"],
   ["M74 46 L100 30 a4.5 4.5 0 1 0 -1 -8 L119 34", "M120 35 L125 40"],

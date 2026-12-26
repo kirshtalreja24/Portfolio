@@ -1,4 +1,5 @@
 import Badges, { BadgeKey } from "@/components/Badges";
+import ContactForm from "@/components/ContactForm";
 import CutOut from "@/components/CutOut";
 import Headline from "@/components/Headline";
 import Photo from "@/components/Photo";
@@ -183,8 +184,8 @@ export default function Home() {
           <div aria-hidden="true" className="absolute inset-x-0 -bottom-10 top-0">
             <Torn under="paper-white torn-2" over="paper-black torn-1" className="inset-x-0 bottom-0 top-[9px]" />
           </div>
-          <div className="pad page relative pb-[calc(36*var(--u))] pt-[calc(80*var(--u))]">
-            <div className="relative m-auto w-full max-w-[1100px] rotate-1">
+          <div className="pad page relative py-[calc(70*var(--u))]">
+            <div className="relative mx-auto w-full max-w-[1100px] rotate-1">
               <div className="flex max-md:flex-col">
                 <div className="paper-yellow min-w-0 flex-1 pb-[calc(62*var(--u))] pl-[clamp(20px,4vw,56px)] pr-5 pt-[calc(76*var(--u))]">
                   <h2
@@ -200,11 +201,18 @@ export default function Home() {
                       kirshtalreja409@gmail.com
                     </a>
                   </p>
-                  <p className="mt-3.5 -rotate-1 font-marker text-[22px] leading-[1.2]">or tear one off</p>
+                  <p className="mt-3.5 -rotate-1 font-marker text-[22px] leading-[1.2]">
+                    or tear one off, or fill in the postcard
+                  </p>
                 </div>
                 <Stubs />
               </div>
               <span aria-hidden="true" className="tape tape-pink -top-4 left-[45%] -rotate-3" />
+            </div>
+          </div>
+          <div className="pad page relative pb-[calc(36*var(--u))] pt-[calc(50*var(--u))]">
+            <div className="m-auto w-full max-w-[1100px]">
+              <ContactForm />
             </div>
             <footer className="flex flex-wrap justify-between gap-x-6 gap-y-3 pt-[calc(56*var(--u))] text-white">
               <span>© 2026 Kirsh Talreja. Photocopy freely.</span>
