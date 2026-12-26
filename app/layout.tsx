@@ -1,41 +1,28 @@
 import type { Metadata } from "next";
-import { Poppins, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const headlineFont = Poppins({
-  subsets: ["latin"],
-  weight: ["700", "800"],
-  style: ["normal", "italic"],
-  variable: "--font-headline",
+const hostGrotesk = localFont({
+  src: "./fonts/host-grotesk-latin.woff2",
+  weight: "300 800",
+  variable: "--font-host",
   display: "swap",
 });
 
-const bodyFont = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
+const title = "Kirsh Talreja";
+const description =
+  "I build AI products in Karachi, from training the model to shipping the app around it.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kirshtalreja.dev"),
-  title: "Kirsh Talreja — Your Friendly Neighborhood Engineer",
-  description:
-    "Full-stack & AI engineer portfolio — React, Node.js, PyTorch, and a Spider-Man-themed web-slinging scroll narrative.",
-  openGraph: {
-    title: "Kirsh Talreja — Your Friendly Neighborhood Engineer",
-    description:
-      "Full-stack & AI engineer portfolio — React, Node.js, PyTorch, and a Spider-Man-themed web-slinging scroll narrative.",
-    type: "website",
-  },
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${headlineFont.variable} ${bodyFont.variable}`}>
+    <html lang="en" className={hostGrotesk.variable}>
       <body>{children}</body>
     </html>
   );

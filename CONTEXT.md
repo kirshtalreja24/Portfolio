@@ -1,17 +1,18 @@
 # kirsh-portfolio
 
-A personal portfolio site with a recurring spiderman/web visual theme.
+
+A personal portfolio site with a recurring spider and web visual theme.
 
 ## Language
 
-**Web Corner**:
-A corner cobweb decoration marking a section as part of the site's spiderman theme.
+**Web**:
+A line-drawn cobweb: the full one behind the hero, and the corner one in the footer.
 _Avoid_: web decoration, spider graphic.
 
-**Character Dangle**:
-The recurring "dangling spiderman" decorative motif used as an accent across sections. Comes in two motion modes: a **scroll-linked** dangle, whose position tracks scroll progress against a specific point on the page, and an **ambient** dangle, which sways independently of scroll.
-_Avoid_: hanging spiderman, spider image.
+**Spider**:
+The black widow hanging on a thread in the right margin. On wide screens it stays in view and pays out thread as the page scrolls; on phones it hangs in the hero only.
+_Avoid_: Character Dangle, hanging spiderman.
 
-**Primary Tech Stack**:
-The subset of Skills highlighted in the About section as a quick-skim summary, distinct from the full Skills list shown in the Skills section.
-_Avoid_: featured skills (implementation-level name for the same idea).
+**Figure**:
+One of the three small drawings under the hero, each showing what a lead project does and linking to its row in Work.
+_Avoid_: thumbnail, project card.

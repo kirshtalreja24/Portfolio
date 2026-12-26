@@ -1,55 +1,31 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./data/**/*.{ts,tsx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: "#B71C24",
-          dark: "#8F151B",
-        },
-        ink: "#0F0F10",
-        surface: "#FFFFFF",
-        "surface-soft": "#FAFAFA",
-        neutral: "#4B5563",
+        paper: "#F3F3F3",
+        ink: "#000000",
+        soft: "#4A4A4A",
+        faint: "#6C6C6C",
+        // Large display text only: 3.1:1 on paper.
+        ghost: "#8A8A8A",
+        widow: "#C8102E",
       },
       fontFamily: {
-        headline: ["var(--font-headline)", "sans-serif"],
-        body: ["var(--font-body)", "sans-serif"],
+        sans: ["var(--font-host)", "sans-serif"],
       },
-      keyframes: {
-        spin_slow: {
-          "0%": { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(360deg)" },
-        },
-        marquee_left: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        marquee_right: {
-          "0%": { transform: "translateX(-50%)" },
-          "100%": { transform: "translateX(0)" },
-        },
-        sway: {
-          "0%, 100%": { transform: "rotate(-3deg)" },
-          "50%": { transform: "rotate(3deg)" },
-        },
-        web_pulse: {
-          "0%, 100%": { transform: "scale(1)" },
-          "50%": { transform: "scale(1.4)" },
-        },
-      },
-      animation: {
-        "spin-slow": "spin_slow 40s linear infinite",
-        "marquee-left": "marquee_left 28s linear infinite",
-        "marquee-right": "marquee_right 24s linear infinite",
-        sway: "sway 6s ease-in-out infinite",
-        "web-pulse": "web_pulse 8s ease-in-out infinite",
+      // Sizes track the viewport so the 1440px composition holds its proportions.
+      fontSize: {
+        small: ["clamp(0.875rem, 1.04vw, 1.125rem)", "1.5"],
+        body: ["clamp(1rem, 1.25vw, 1.375rem)", "1.5"],
+        lead: ["clamp(1.25rem, 1.67vw, 1.875rem)", "1.38"],
+        title: ["clamp(1.375rem, 1.8vw, 2rem)", "1.2"],
+        display: ["clamp(2rem, 3.33vw, 3.75rem)", "1.2"],
+        contact: ["clamp(1.75rem, 4.45vw, 5rem)", "1.07"],
+        name: ["clamp(4.5rem, 9.3vw, 10.5rem)", "0.89"],
+        about: ["clamp(7rem, 18.6vw, 21rem)", "0.8"],
       },
     },
   },

@@ -28,7 +28,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="max-w-[36rem] space-y-6 px-1 pb-10 pt-6 text-body font-normal tracking-normal">
       {/* Honeypot field — hidden from real users, bots tend to fill it in. */}
       <input
         type="text"
@@ -40,62 +40,61 @@ export default function ContactForm() {
       />
 
       <div>
-        <label htmlFor="name" className="mb-1.5 block text-sm font-semibold text-ink">
+        <label htmlFor="name" className="block">
           Name
         </label>
         <input
           id="name"
           name="name"
+          autoComplete="name"
           type="text"
           required
-          placeholder="Peter Parker"
-          className="w-full rounded-lg border border-ink/15 bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-ink/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="field"
         />
       </div>
 
       <div>
-        <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-ink">
+        <label htmlFor="email" className="block">
           Email
         </label>
         <input
           id="email"
           name="email"
+          autoComplete="email"
           type="email"
           required
-          placeholder="peter@stark.com"
-          className="w-full rounded-lg border border-ink/15 bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-ink/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="field"
         />
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-ink">
+        <label htmlFor="message" className="block">
           Message
         </label>
         <textarea
           id="message"
           name="message"
           required
-          rows={5}
-          placeholder="Let's build something amazing together…"
-          className="w-full rounded-lg border border-ink/15 bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-ink/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          rows={4}
+          className="field"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full rounded-lg bg-primary px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition-transform hover:-translate-y-0.5 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+        className="bg-ink px-6 py-3 font-medium text-paper transition-colors hover:bg-widow disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {status === "loading" ? "Sending…" : "Send Message"}
+        {status === "loading" ? "Sending…" : "Send message"}
       </button>
 
       {status === "success" && (
-        <p role="status" className="text-sm font-medium text-green-700">
-          Message sent — I&apos;ll swing by your inbox soon.
+        <p role="status" className="font-medium">
+          Message sent. I&apos;ll reply by email.
         </p>
       )}
       {status === "error" && (
-        <p role="alert" className="text-sm font-medium text-primary">
+        <p role="alert" className="font-medium text-widow">
           {errorMessage}
         </p>
       )}
