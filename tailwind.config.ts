@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
@@ -27,7 +28,13 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // The hero stacks by the screen's shape, so a phone on its side keeps the photo beside the name.
+    plugin(({ addVariant }) => {
+      addVariant("tall", "@media (max-width: 599px), (max-aspect-ratio: 1/1)");
+      addVariant("short", "@media (max-height: 500px) and (min-width: 600px)");
+    }),
+  ],
 };
 
 export default config;

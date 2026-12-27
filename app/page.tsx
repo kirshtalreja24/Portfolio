@@ -37,10 +37,10 @@ export default function Home() {
       <Spider />
 
       <main>
-        <section aria-label="Introduction" className="relative min-h-[calc(100svh+46px)] overflow-hidden">
+        <section aria-label="Introduction" className="hero relative min-h-[calc(100svh+46px)] overflow-hidden">
           <div
             aria-hidden="true"
-            className="absolute left-[42%] top-[-50px] h-[calc(100%-20px)] w-[64%] rotate-[2.4deg] max-md:left-[-6%] max-md:top-[264px] max-md:h-[calc(100%-320px)] max-md:w-[112%]"
+            className="absolute left-[42%] top-[-50px] h-[calc(100%-20px)] w-[64%] rotate-[2.4deg] tall:left-[-6%] tall:top-[264px] tall:h-[calc(100%-320px)] tall:w-[112%]"
           >
             <Torn under="paper-white torn-1" over="paper-black torn-2" />
             <svg
@@ -58,7 +58,7 @@ export default function Home() {
           <Photo />
           <div
             aria-hidden="true"
-            className="burst absolute right-[7.5%] top-[calc(108*var(--u))] flex h-[calc(168*var(--u))] w-[calc(168*var(--u))] rotate-[13deg] items-center justify-center text-center font-marker text-[calc(27*var(--u))] leading-none max-md:right-1.5 max-md:top-[290px] max-md:h-28 max-md:w-28 max-md:text-[19px]"
+            className="burst absolute right-[7.5%] top-[calc(108*var(--u))] flex h-[calc(168*var(--u))] w-[calc(168*var(--u))] rotate-[13deg] items-center justify-center text-center font-marker text-[calc(27*var(--u))] leading-none tall:right-1.5 tall:top-[290px] tall:h-28 tall:w-28 tall:text-[19px] max-[380px]:!h-20 max-[380px]:!w-20 max-[380px]:!text-[13px]"
           >
             <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
               <path d={STAR} fill="#f3fb3c" stroke="#0e0e0e" strokeWidth="1.6" />
@@ -85,28 +85,28 @@ export default function Home() {
           </header>
 
           {/* Clicks fall through to the phone in the photo, except on the letters and links. */}
-          <div className="intro-words pad pointer-events-none relative z-[2] pt-[calc(70*var(--u))] max-md:static max-md:pt-6 [&_.letter]:pointer-events-auto [&_a]:pointer-events-auto">
-            <h1 aria-label="Kirsh Talreja" className="relative z-[2] text-[max(58px,min(11.4vw,calc(168*var(--u))))]">
+          <div className="intro-words pad pointer-events-none relative z-[2] pt-[calc(70*var(--u))] short:pt-3 tall:static tall:pt-6 [&_.letter]:pointer-events-auto [&_a]:pointer-events-auto">
+            <h1 aria-label="Kirsh Talreja" className="relative z-[2] text-[max(min(58px,(100vw-40px)/6.1),min(9.2vw,168*var(--u)))] tall:text-[max(min(58px,(100vw-40px)/6.1),11.4vw)]">
               <CutOut word="kirsh" />
-              <CutOut word="talreja" className="ml-[.2em] mt-[.06em] !gap-[.03em] max-md:ml-0" />
+              <CutOut word="talreja" className="ml-[.2em] mt-[.06em] !gap-[.03em] tall:ml-0" />
             </h1>
             <p
               aria-hidden="true"
-              className="ml-2.5 mt-3.5 w-fit -rotate-2 font-marker text-[19px] leading-none max-md:hidden"
+              className="ml-2.5 mt-3.5 w-fit -rotate-2 font-marker text-[19px] leading-none tall:hidden short:hidden"
             >
               go on, move the letters. the phone works too
             </p>
-            <div className="relative mt-[calc(30*var(--u))] flex max-w-[520px] flex-col gap-4 max-md:absolute max-md:inset-x-4 max-md:bottom-[62px] max-md:z-[2] max-md:mt-0">
-              <p className="strip -rotate-1 max-md:text-base max-md:leading-[1.95]">
+            <div className="relative mt-[calc(30*var(--u))] flex max-w-[min(520px,50vw)] flex-col short:mt-2 short:!gap-2 tall:max-w-[520px] gap-4 tall:absolute tall:inset-x-4 tall:bottom-[62px] tall:z-[2] tall:mt-0">
+              <p className="strip -rotate-1 tall:text-base tall:leading-[1.95] short:!text-sm short:!leading-[1.9] max-[380px]:!text-sm">
                 <span>
                   AI and full-stack engineer in Karachi. I train the model, then build the app you hold in your hand.
                 </span>
               </p>
               <div className="flex flex-wrap gap-2.5">
-                <a className="dymo max-md:text-[15px]" href="#work">
+                <a className="dymo tall:text-[15px] max-[380px]:!px-2 max-[380px]:!text-xs" href="#work">
                   SEE THE WORK
                 </a>
-                <a className="dymo dymo-off max-md:text-[15px]" href="/assets/resume.pdf" target="_blank" rel="noopener">
+                <a className="dymo dymo-off tall:text-[15px] max-[380px]:!px-2 max-[380px]:!text-xs" href="/assets/resume.pdf" target="_blank" rel="noopener">
                   RÉSUMÉ (PDF)
                 </a>
               </div>

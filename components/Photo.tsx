@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 import { STAR } from "@/lib/zine";
 
@@ -19,7 +19,7 @@ export default function Photo() {
   const scrap = useRef<HTMLDivElement>(null);
   const [shots, setShots] = useState(0);
 
-  const snap = useCallback(() => {
+  const snap = () => {
     setShots((n) => n + 1);
     if (prefersReducedMotion()) return;
     flash.current?.animate(
@@ -45,23 +45,16 @@ export default function Photo() {
       delay: 120,
       easing: "ease-in-out",
     });
-  }, []);
-
-  // The first picture is taken once the page has been photocopied in.
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const timer = setTimeout(snap, 1750);
-    return () => clearTimeout(timer);
-  }, [snap]);
+  };
 
   return (
     <>
       <div
         ref={scrap}
         aria-hidden="true"
-        className="photo-scrap paper-pink scrap-1 absolute left-[58%] top-[calc(190*var(--u))] h-[calc(100%-330*var(--u))] w-[31%] -rotate-[5deg] max-md:left-[16%] max-md:top-[330px] max-md:h-[calc(100%-370px)] max-md:w-[74%]"
+        className="photo-scrap paper-pink scrap-1 absolute left-[58%] top-[calc(190*var(--u))] h-[calc(100%-330*var(--u))] w-[31%] -rotate-[5deg] tall:left-[16%] tall:top-[calc(100%-var(--photo)+50px)] tall:h-[calc(var(--photo)-90px)] tall:w-[74%]"
       />
-      <div className="absolute bottom-0 right-[12.5%] w-[min(39.6vw,calc(570*var(--u)))] max-md:inset-x-0 max-md:mx-auto max-md:w-[min(400px,calc((100svh-225px)*0.667))]">
+      <div className="absolute bottom-0 right-[12.5%] w-[min(39.6vw,calc(570*var(--u)))] tall:inset-x-0 tall:mx-auto tall:w-[calc(var(--photo)/1.5)]">
         {/* eslint-disable-next-line @next/next/no-img-element -- already a sized webp; next/image would re-encode the halftone */}
         <img
           ref={photo}
@@ -70,7 +63,7 @@ export default function Photo() {
           width={1116}
           height={1674}
           className="photo block h-auto w-full"
-          style={{ filter: shots ? PRINTS[(shots - 1) % PRINTS.length] : "none" }}
+          style={{ filter: PRINTS[shots % PRINTS.length] }}
         />
         <svg
           ref={flash}
